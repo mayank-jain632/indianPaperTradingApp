@@ -1,7 +1,13 @@
 import { Metadata } from 'next';
 import { StockDetailPageClient } from "@/components/stocks/stock-detail-page"
 
-export async function generateMetadata({ params }: { params: { symbol: string } }): Promise<Metadata> {
+type Props = {
+    params: {
+        symbol: string
+    }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const symbol = params.symbol;
     return {
         title: `${symbol} Stock Details`,
@@ -9,6 +15,6 @@ export async function generateMetadata({ params }: { params: { symbol: string } 
     };
 }
 
-export default function StockDetailPage({ params }: { params: { symbol: string } }) {
+export default function StockDetailPage({ params }: Props) {
     return <StockDetailPageClient symbol={params.symbol} />;
 }
