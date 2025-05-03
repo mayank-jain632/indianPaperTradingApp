@@ -1,6 +1,5 @@
 "use client"
 
-import { error } from "console";
 import yahooFinance from 'yahoo-finance2';
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
