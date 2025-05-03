@@ -25,7 +25,7 @@ export default function DashboardPage() {
 
       <PortfolioSummary tradingService={tradingService} />
 
-      <MarketOverview stocks={stocks} />
+      <MarketOverview />
 
       <WatchlistCard stocks={stocks} />
     </main>

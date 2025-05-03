@@ -5,6 +5,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { StockProvider } from "@/lib/stock-service"
 import { TradingServiceProvider } from "@/components/contexts/trading-service-context"
+import { FuturesProvider } from "@/components/contexts/future-context"
 import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] })
@@ -27,8 +28,10 @@ export default function RootLayout({
           
           <StockProvider>
             <TradingServiceProvider userId="demoID">
+            <FuturesProvider>
               {children}
               <Toaster richColors position="top-right" />
+            </FuturesProvider>
             </TradingServiceProvider>
           </StockProvider>
         </ThemeProvider>

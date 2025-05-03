@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { StockDetailPageClient } from "@/components/stock-detail-page"
+import { StockDetailPageClient } from "@/components/stocks/stock-detail-page"
 
 export async function generateMetadata({ params }: { params: { symbol: string } }): Promise<Metadata> {
     const symbol = params.symbol;

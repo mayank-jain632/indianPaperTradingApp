@@ -1,10 +1,10 @@
 "use client"
 
-import { TradePanel } from "@/components/trade-panel"
+import { TradePanel } from "@/components/stocks/trade-panel"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card } from "@/components/ui/card"
 import { useStocks } from "@/lib/stock-service"
-import { StockDetail } from "@/components/stock-detail"
+import { StockDetail } from "@/components/stocks/stock-detail"
 import {StockGraph} from "@/components/stock-graph"
 
 

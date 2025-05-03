@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BarChart2, Home, LineChart, User } from "lucide-react"
+import { BarChart2, Calendar, Home, LineChart, User } from "lucide-react"
 
 export function MobileNav() {
   const pathname = usePathname()

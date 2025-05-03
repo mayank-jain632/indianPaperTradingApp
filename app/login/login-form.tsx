@@ -20,13 +20,25 @@ export function LoginForm() {
     setIsLoading(true)
     setError("")
 
+    const formData = new FormData(event.currentTarget)
+    const email = formData.get("email") as string
+    const password = formData.get("password") as string
+
+    console.log(email)
+    console.log(password)
+
     // Simulate authentication
     try {
       // In a real app, you would validate credentials against your backend
       await new Promise((resolve) => setTimeout(resolve, 1500))
 
       // For demo purposes, we'll just redirect to the dashboard
-      router.push("/dashboard")
+      if(email === "demo1@gmail.com" && password === "password123"){
+        router.push("/dashboard")
+      } else {
+        throw error;
+      }
+        
     } catch (error) {
       setError("Invalid email or password. Please try again.")
     } finally {
@@ -41,7 +53,7 @@ export function LoginForm() {
           <div className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="name@example.com" required disabled={isLoading} />
+              <Input id="email" name="email" type="email" placeholder="name@example.com" required disabled={isLoading} />
             </div>
             <div className="grid gap-2">
               <div className="flex items-center justify-between">
@@ -50,7 +62,7 @@ export function LoginForm() {
                   Forgot password?
                 </Button>
               </div>
-              <Input id="password" type="password" required disabled={isLoading} />
+              <Input id="password" name="password" type="password" required disabled={isLoading} />
             </div>
             {error && <div className="text-sm text-negative">{error}</div>}
             <Button type="submit" disabled={isLoading} className="mt-2">

@@ -1,83 +1,140 @@
-"use client"
+"use client";
 
-import { Card, CardContent } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { ArrowDown, ArrowUp, Search } from "lucide-react"
-import { useState, useEffect } from "react"
-import type { StockQuote } from "@/lib/stock-service"
-import { useRouter } from "next/navigation"
-import { useStocks } from "@/lib/stock-service"
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Search, ArrowUp, ArrowDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useStocks } from "@/lib/stock-service";
+import { useFutures } from "./contexts/future-context";
+import type { StockQuote } from "@/lib/stock-service";
+import type { FuturesQuote } from "@/lib/future-service";
 
-export function StockList() {
-  const router = useRouter()
-  const { stocks, isLoading: loading, error, lastUpdated, refreshStocks } = useStocks()
-  const [filteredStocks, setFilteredStocks] = useState<StockQuote[]>([])
-  const [searchQuery, setSearchQuery] = useState("")
+type ViewType = "stocks" | "futures";
 
+export function StockFuturesToggleList() {
+  const router = useRouter();
+  const [view, setView] = useState<ViewType>("stocks");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const { stocks, isLoading: stocksLoading } = useStocks();
+  const { futures, isLoading: futuresLoading } = useFutures();
+
+  const [filteredStocks, setFilteredStocks] = useState<StockQuote[]>([]);
+  const [filteredFutures, setFilteredFutures] = useState<FuturesQuote[]>([]);
+
+  // Filter logic
   useEffect(() => {
-    if (searchQuery.trim() === "") {
-      setFilteredStocks(stocks)
+    const query = searchQuery.toLowerCase();
+
+    if (view === "stocks") {
+      const filtered = query
+        ? stocks.filter((s) =>
+            s.symbol.toLowerCase().includes(query) ||
+            s.symbol.replace(".NS", "").toLowerCase().includes(query)
+          )
+        : stocks;
+      setFilteredStocks(filtered);
     } else {
-      const query = searchQuery.toLowerCase()
-      const filtered = stocks.filter(
-        (stock: StockQuote) =>
-          stock.symbol.toLowerCase().includes(query) || stock.symbol.replace(".NS", "").toLowerCase().includes(query),
-      )
-      setFilteredStocks(filtered)
+      const filtered = query
+        ? futures.filter((f) => f.symbol.toLowerCase().includes(query))
+        : futures;
+      setFilteredFutures(filtered);
     }
-  }, [searchQuery, stocks])
+  }, [searchQuery, stocks, futures, view]);
+
+  const isLoading = view === "stocks" ? stocksLoading : futuresLoading;
+
+  const dataToRender = view === "stocks" ? filteredStocks : filteredFutures;
 
   return (
     <div className="space-y-4">
+      {/* Toggle Buttons */}
+      <div className="flex gap-2">
+        <Button
+          variant={view === "stocks" ? "default" : "outline"}
+          onClick={() => setView("stocks")}
+        >
+          Stocks
+        </Button>
+        <Button
+          variant={view === "futures" ? "default" : "outline"}
+          onClick={() => setView("futures")}
+        >
+          Futures
+        </Button>
+      </div>
+
+      {/* Search */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Search stocks..."
+          placeholder={`Search ${view}...`}
           className="pl-10"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
 
+      {/* Data Card */}
       <Card>
         <CardContent className="p-0">
-          {loading ? (
-            <div className="text-center py-8 text-muted-foreground">Loading stocks...</div>
+          {isLoading ? (
+            <div className="text-center py-8 text-muted-foreground">
+              Loading {view}...
+            </div>
           ) : (
+            
             <div className="divide-y">
-              {filteredStocks.map((stock) => (
+
+              {dataToRender.map((item) => (
                 <div
-                  key={stock.symbol}
+                  key={item.symbol}
                   className="p-4 hover:bg-muted cursor-pointer"
-                  onClick={() => router.push(`/stocks/${stock.symbol}`)}
+                  onClick={() =>
+                    router.push(`/${view}/${item.symbol}`)
+                  }
                 >
                   <div className="flex justify-between items-center">
                     <div>
-                      <div className="font-medium">{stock.symbol.replace(".NS", "")}</div>
-                      <div className="text-sm text-muted-foreground">NSE</div>
+                      <div className="font-medium">
+                        {item.symbol.replace(".NS", "")}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {view === "stocks" ? "NSE" : "Futures"}
+                      </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-medium">₹{stock.price.toFixed(2)}</div>
-                      <div className={`flex items-center text-sm ${stock.change >= 0 ? "positive" : "negative"}`}>
-                        {stock.change >= 0 ? (
+                      <div className="font-medium">
+                        ₹{item.price.toFixed(2)}
+                      </div>
+                      <div
+                        className={`flex items-center text-sm ${
+                          item.change >= 0 ? "positive" : "negative"
+                        }`}
+                      >
+                        {item.change >= 0 ? (
                           <ArrowUp className="h-4 w-4 mr-1" />
                         ) : (
                           <ArrowDown className="h-4 w-4 mr-1" />
                         )}
-                        {Math.abs(stock.change).toFixed(2)}%
+                        {Math.abs(item.change).toFixed(2)}%
                       </div>
                     </div>
                   </div>
                 </div>
               ))}
 
-              {filteredStocks.length === 0 && (
-                <div className="text-center py-8 text-muted-foreground">No stocks found matching "{searchQuery}"</div>
+              {dataToRender.length === 0 && (
+                <div className="text-center py-8 text-muted-foreground">
+                  No {view} found matching "{searchQuery}"
+                </div>
               )}
             </div>
           )}
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

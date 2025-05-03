@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
 import type { StockQuote } from "@/lib/stock-service"
-import { useTradingService } from "./contexts/trading-service-context"
+import { useTradingService } from "../contexts/trading-service-context"
 import { Trade } from "@/lib/trading-service"
 import router from "next/router"
 

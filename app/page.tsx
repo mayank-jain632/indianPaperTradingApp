@@ -29,7 +29,7 @@ export default function Home() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Trade with virtual ₹10,00,000 and practice your investment strategies without risking real money.
+              Trade with virtual ₹1,00,000 and practice your investment strategies without risking real money.
             </p>
           </CardContent>
         </Card>
@@ -43,7 +43,7 @@ export default function Home() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Access real-time market data from the top stocks on the National Stock Exchange (NSE).
+              For the demo version access real data in 15 minute intervals from the top stocks on the National Stock Exchange (NSE).
             </p>
           </CardContent>
         </Card>

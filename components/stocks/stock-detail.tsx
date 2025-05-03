@@ -2,9 +2,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useStocks } from "@/lib/stock-service"
-import type { StockQuote } from "@/lib/stock-service"
-import { useState } from "react"
-import { StockGraph } from "./stock-graph"
+import { StockGraph } from "../stock-graph"
 
 interface StockDetailProps {
   symbol: string
