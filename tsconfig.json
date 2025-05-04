@@ -22,6 +22,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "components/graph.jsx", "components/stock-graph.jsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "components/graph.jsx", "components/stock-graph.jsx", "app/dashboard/layout-client.tsx"],
   "exclude": ["node_modules"]
 }
